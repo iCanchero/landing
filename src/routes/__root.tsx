@@ -7,6 +7,8 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
+import { AnalyticsPageViews, CookieNotice } from '#/components/analytics'
+import { gtagBootstrapScript, measurementId } from '#/lib/analytics'
 
 import appCss from '../tailwind.css?url'
 
@@ -54,9 +56,19 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="es">
       <head>
         <HeadContent />
+        {measurementId ? (
+          <script
+            // Runs before hydration; see src/lib/analytics.ts.
+            dangerouslySetInnerHTML={{
+              __html: gtagBootstrapScript(measurementId),
+            }}
+          />
+        ) : null}
       </head>
       <body>
         {children}
+        <AnalyticsPageViews />
+        <CookieNotice />
         <TanStackDevtools
           config={{
             position: 'bottom-right',

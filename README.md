@@ -29,6 +29,14 @@ An explicitly exported shell/CI variable still takes precedence over Vite's env
 files. The GitHub Pages workflow uses `.env.production` without a repository
 variable override. `VITE_*` values are public and bundled into the browser code.
 
+## Analytics
+
+GA4 page views and store-button clicks, with Consent Mode v2 and a cookie
+notice. Off unless `VITE_GA_MEASUREMENT_ID` is set: production reads it from
+the GitHub Actions repository variable of the same name. Store badges render
+only when `VITE_GOOGLE_PLAY_URL` / `VITE_APP_STORE_URL` are set. See
+[ANALYTICS.md](ANALYTICS.md).
+
 ## Verification
 
 ```bash

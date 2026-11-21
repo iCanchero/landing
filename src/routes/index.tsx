@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Badge } from '#/components/ui/badge'
 import { SiteFooter } from '#/components/site-footer'
+import { StoreButtons } from '#/components/store-buttons'
+import { hasStoreLinks } from '#/lib/store-links'
 
 export const Route = createFileRoute('/')({ component: Home })
 
@@ -31,7 +33,9 @@ function Home() {
 
         <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl items-center justify-center px-4 py-25 text-center md:px-6">
           <div className="rise-in flex max-w-3xl flex-col items-center gap-5 text-white">
-            <Badge variant="secondary">Próximamente en México</Badge>
+            {hasStoreLinks ? null : (
+              <Badge variant="secondary">Próximamente en México</Badge>
+            )}
             <h1 className="font-heading text-4xl leading-tight font-semibold italic md:text-6xl">
               El deporte nos une,
               <br /> iCanchero nos conecta.
@@ -40,6 +44,7 @@ function Home() {
               La mejor app para encontrar y reservar canchas deportivas.
               Organiza tus partidos en minutos.
             </p>
+            <StoreButtons location="hero" className="justify-center pt-2" />
           </div>
         </div>
       </section>

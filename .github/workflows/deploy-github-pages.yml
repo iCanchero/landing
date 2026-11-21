@@ -31,6 +31,9 @@ jobs:
 
       - name: Build static SPA output
         run: bun run build:github-pages
+        env:
+          # GA4 measurement id (repository variable). Unset = analytics off.
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
