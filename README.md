@@ -18,7 +18,7 @@ time using the checked-in mode files:
 
 | Command                                        | Env file           | Players API                                                  |
 | ---------------------------------------------- | ------------------ | ------------------------------------------------------------ |
-| `bun run dev`                                  | `.env.development` | `https://paulenovo-wsl-ubuntu.tail4c02d6.ts.net/api/players` |
+| `bun run dev`                                  | `.env.development` | `https://lenoma.tail4c02d6.ts.net/api/players` (was paulenovo-wsl-ubuntu) |
 | `bun run build` / `bun run build:github-pages` | `.env.production`  | `https://api.icanchero.com/api/players`                      |
 
 `bunfig.toml` disables Bun's automatic env loading so Vite controls mode
