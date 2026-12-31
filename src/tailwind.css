@@ -411,3 +411,57 @@ a {
     @apply font-sans;
   }
 }
+
+/* Help pages (/ayuda) */
+html {
+  scroll-behavior: smooth;
+}
+
+.help-prose :is(h2, h3) {
+  scroll-margin-top: 1.5rem;
+}
+
+.help-prose h2 {
+  border-top: 1px solid var(--line);
+  padding-top: 1.75rem;
+}
+
+.help-prose h2:first-child {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.help-prose blockquote {
+  border-left-color: var(--lagoon);
+  background: color-mix(in oklab, var(--sand) 70%, white 30%);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.25rem 1rem;
+  font-style: normal;
+  color: var(--sea-ink);
+}
+
+.help-prose blockquote p::before,
+.help-prose blockquote p::after {
+  content: none;
+}
+
+.help-table {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.help-table table {
+  margin: 0;
+}
+
+/* Narrow screens scroll a wide table instead of squeezing its columns. */
+.help-table :is(th, td) {
+  min-width: 7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
