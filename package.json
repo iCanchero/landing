@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "bun --bun vite dev --port 3000",
     "build": "bun --bun vite build",
-    "build:github-pages": "bun --bun run build && cp .output/public/_shell.html .output/public/404.html && touch .output/public/.nojekyll && bun scripts/verify-pages.ts",
+    "build:github-pages": "bun --bun run build && cp .output/public/_shell.html .output/public/404.html && touch .output/public/.nojekyll && bun scripts/write-sitemap.ts && bun scripts/verify-pages.ts",
     "preview": "bun --bun vite preview",
     "test": "vitest run",
     "lint": "eslint",
@@ -36,6 +36,7 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-markdown": "^10.1.0",
+    "remark-gfm": "4",
     "shadcn": "^4.6.0",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.1.18",

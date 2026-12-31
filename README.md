@@ -37,6 +37,25 @@ the GitHub Actions repository variable of the same name. Store badges render
 only when `VITE_GOOGLE_PLAY_URL` / `VITE_APP_STORE_URL` are set. See
 [ANALYTICS.md](ANALYTICS.md).
 
+## Help pages (`/ayuda`)
+
+Public, indexed how-to guides in Spanish, for club staff first. Each topic is
+one Markdown file in `src/content/ayuda/<slug>.md`, served at `/ayuda/<slug>`
+and listed on `/ayuda`. Adding a file is all it takes: the build prerenders it
+and adds it to `sitemap.xml`.
+
+- Start the file with frontmatter: `title` (short name for lists), `seoTitle`
+  (the `<h1>` and `<title>`, up to 60 characters), `description` (the lede
+  and meta description), `audience` (`clubes` or `jugadores`), `order` and
+  `updated` (`YYYY-MM-DD`, shown on the page and used as the sitemap date).
+- Give every `##` section a stable id, `## Horarios {#horarios}`. The console
+  will link to these anchors, so keep an id when you reword its heading.
+- Use the console's exact button labels (`console/src/i18n/locales/es/`) and
+  only describe what's built. The rules behind each topic live in the
+  backend's `docs/` (tournaments: `docs/tournaments.md`).
+- Tests check the frontmatter, the section ids and that every `#anchor` link
+  exists.
+
 ## Verification
 
 ```bash
@@ -52,16 +71,18 @@ are available during development and stripped from production builds.
 
 ## Production output
 
-The Start configuration keeps prerendering for `/`, `/terms`, and `/privacy`,
-plus a static SPA fallback. The shell uses `/?__spa_shell=1` as its mask URL so
+The Start configuration prerenders `/`, `/terms`, `/privacy`, `/ayuda` and
+every help article (`scripts/site-pages.ts`), plus a static SPA fallback. The shell uses `/?__spa_shell=1` as its mask URL so
 its prerender task does not replace the homepage task. The checked-in GitHub Actions workflow installs with
 `bun install --frozen-lockfile`, runs `bun run build:github-pages`, and uploads
 `.output/public` to GitHub Pages. The Pages script preserves the prerendered
 homepage in `index.html`, copies the SPA shell to `404.html` for client navigation,
-and creates `.nojekyll`. Deployments run on pushes to `main` or manual workflow
+creates `.nojekyll`, and writes `sitemap.xml` (URLs with a trailing slash,
+which is where GitHub Pages serves each page). Deployments run on pushes to `main` or manual workflow
 dispatch.
 
-The Pages build verifies the rendered homepage, legal page files, SPA fallback,
+The Pages build verifies the rendered homepage, legal and help pages (title,
+canonical URL, indexable), the sitemap, the SPA fallback,
 and referenced assets before upload. It rejects development-server HTML. The
 preview server binds to `127.0.0.1` so prerendering does not reach a running
 development server through a different `localhost` address.

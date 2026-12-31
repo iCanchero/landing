@@ -6,6 +6,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
+import { sitePages } from './scripts/site-pages'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -15,7 +16,8 @@ const config = defineConfig({
     devtools(),
     tailwindcss(),
     tanstackStart({
-      pages: [{ path: '/' }, { path: '/terms' }, { path: '/privacy' }],
+      // Help articles are added from src/content/ayuda automatically.
+      pages: sitePages().map(({ path }) => ({ path })),
       prerender: {
         enabled: true,
         crawlLinks: true,

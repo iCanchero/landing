@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AyudaIndexRouteImport } from './routes/ayuda/index'
+import { Route as AyudaSlugRouteImport } from './routes/ayuda/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,53 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AyudaIndexRoute = AyudaIndexRouteImport.update({
+  id: '/ayuda/',
+  path: '/ayuda/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AyudaSlugRoute = AyudaSlugRouteImport.update({
+  id: '/ayuda/$slug',
+  path: '/ayuda/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/ayuda/$slug': typeof AyudaSlugRoute
+  '/ayuda/': typeof AyudaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/ayuda/$slug': typeof AyudaSlugRoute
+  '/ayuda': typeof AyudaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/ayuda/$slug': typeof AyudaSlugRoute
+  '/ayuda/': typeof AyudaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacy' | '/terms'
+  fullPaths: '/' | '/privacy' | '/terms' | '/ayuda/$slug' | '/ayuda/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacy' | '/terms'
-  id: '__root__' | '/' | '/privacy' | '/terms'
+  to: '/' | '/privacy' | '/terms' | '/ayuda/$slug' | '/ayuda'
+  id: '__root__' | '/' | '/privacy' | '/terms' | '/ayuda/$slug' | '/ayuda/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  AyudaSlugRoute: typeof AyudaSlugRoute
+  AyudaIndexRoute: typeof AyudaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +102,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ayuda/': {
+      id: '/ayuda/'
+      path: '/ayuda'
+      fullPath: '/ayuda/'
+      preLoaderRoute: typeof AyudaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ayuda/$slug': {
+      id: '/ayuda/$slug'
+      path: '/ayuda/$slug'
+      fullPath: '/ayuda/$slug'
+      preLoaderRoute: typeof AyudaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +123,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  AyudaSlugRoute: AyudaSlugRoute,
+  AyudaIndexRoute: AyudaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
